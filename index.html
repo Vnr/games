@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Игры для Ryzen 5 5600G (Vega 7) — 1080p, рейтинги и время</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --hover: #263449;
+      --hdr: #162032;
+      --brd: #334155;
+      --txt: #f1f5f9;
+      --mut: #94a3b8;
+      --acc: #38bdf8;
+      --acc-s: rgba(56, 189, 248, 0.14);
+      --good: #22c55e;
+      --good-s: rgba(34, 197, 94, 0.14);
+      --mid: #60a5fa;
+      --mid-s: rgba(59, 130, 246, 0.16);
+      --warn: #f59e0b;
+      --warn-s: rgba(245, 158, 11, 0.14);
+      --bad: #f87171;
+      --bad-s: rgba(239, 68, 68, 0.15);
+      --sh: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --rad: 12px;
+    }
+    html[data-theme="light"] {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --hover: #f1f5f9;
+      --hdr: #e2e8f0;
+      --brd: #cbd5e1;
+      --txt: #0f172a;
+      --mut: #475569;
+      --acc: #0284c7;
+      --acc-s: rgba(2, 132, 199, 0.12);
+      --good: #15803d;
+      --good-s: rgba(21, 128, 61, 0.12);
+      --mid: #1d4ed8;
+      --mid-s: rgba(29, 78, 216, 0.12);
+      --warn: #b45309;
+      --warn-s: rgba(180, 83, 9, 0.12);
+      --bad: #b91c1c;
+      --bad-s: rgba(185, 28, 28, 0.12);
+      --sh: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+      background: var(--bg);
+      color: var(--txt);
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1480px; margin: 0 auto; padding: 18px 14px 48px; }
+    header.top {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: flex-start; gap: 12px; margin-bottom: 16px;
+    }
+    h1 { margin: 0 0 6px; font-size: clamp(1.25rem, 2.5vw, 1.8rem); line-height: 1.25; }
+    .sub { margin: 0; color: var(--mut); font-size: 0.9rem; }
+    .theme-btn {
+      background: var(--card); color: var(--txt); border: 1px solid var(--brd);
+      border-radius: 10px; padding: 8px 14px; font-size: 0.86rem; cursor: pointer;
+    }
+    .theme-btn:hover { background: var(--hover); border-color: var(--acc); }
+    .ctrl {
+      background: var(--card); border: 1px solid var(--brd); border-radius: var(--rad);
+      padding: 12px; margin-bottom: 14px; box-shadow: var(--sh);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .ctrl-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .s-box { flex: 1 1 250px; position: relative; }
+    .s-in {
+      width: 100%; background: var(--bg); color: var(--txt); border: 1px solid var(--brd);
+      border-radius: 9px; padding: 9px 34px 9px 12px; font-size: 0.94rem; outline: none;
+    }
+    .s-in:focus, .sel:focus { border-color: var(--acc); }
+    .s-clr {
+      position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; color: var(--mut); font-size: 1rem; cursor: pointer;
+      display: none; padding: 4px 6px;
+    }
+    .s-clr.on { display: block; }
+    .sel {
+      background: var(--bg); color: var(--txt); border: 1px solid var(--brd);
+      border-radius: 9px; padding: 9px 12px; font-size: 0.88rem; cursor: pointer; outline: none;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tab {
+      background: var(--bg); color: var(--mut); border: 1px solid var(--brd);
+      border-radius: 999px; padding: 6px 13px; font-size: 0.84rem; cursor: pointer; white-space: nowrap;
+    }
+    .tab:hover { color: var(--txt); border-color: var(--acc); }
+    .tab.on { background: var(--acc-s); color: var(--acc); border-color: var(--acc); font-weight: 600; }
+    .bar {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      font-size: 0.84rem; color: var(--mut); margin-bottom: 10px; padding: 0 2px;
+    }
+    .tbl-wrap {
+      background: var(--card); border: 1px solid var(--brd); border-radius: var(--rad);
+      box-shadow: var(--sh); overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.89rem; }
+    thead th {
+      position: sticky; top: 0; z-index: 2; background: var(--hdr); color: var(--txt);
+      text-align: left; font-weight: 600; padding: 11px 10px;
+      border-bottom: 2px solid var(--brd); white-space: nowrap; user-select: none;
+    }
+    th.srt { cursor: pointer; }
+    th.srt:hover { color: var(--acc); }
+    th .arw { font-size: 0.72rem; margin-left: 4px; opacity: 0.45; }
+    th.s-asc .arw, th.s-desc .arw { opacity: 1; color: var(--acc); }
+    tbody tr { border-bottom: 1px solid var(--brd); }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--hover); }
+    td { padding: 10px; vertical-align: top; }
+    td.c-tit { min-width: 190px; max-width: 245px; }
+    .tit-links { font-weight: 700; display: block; margin-bottom: 4px; }
+    .tit-links a {
+      color: var(--txt); text-decoration: none; border-bottom: 1px dashed var(--brd);
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .tit-links a:hover { color: var(--acc); border-bottom-color: var(--acc); }
+    .badge {
+      display: inline-block; font-size: 0.71rem; padding: 2px 7px; border-radius: 6px;
+      background: var(--acc-s); color: var(--acc); font-weight: 500;
+    }
+    td.c-yr { white-space: nowrap; color: var(--mut); font-weight: 600; font-variant-numeric: tabular-nums; }
+    td.c-sc { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .pills { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+    a.pill {
+      display: inline-block; padding: 2px 7px; border-radius: 7px; font-weight: 700;
+      font-size: 0.82rem; text-decoration: none; transition: filter 0.15s, transform 0.1s;
+    }
+    a.pill:hover { filter: brightness(1.18); text-decoration: underline; transform: translateY(-1px); }
+    .p-g { background: var(--good-s); color: var(--good); }
+    .p-m { background: var(--mid-s); color: var(--mid); }
+    .p-w { background: var(--warn-s); color: var(--warn); }
+    .p-b { background: var(--bad-s); color: var(--bad); }
+    .na { color: var(--mut); font-size: 0.82rem; }
+    .note { display: block; font-size: 0.75rem; color: var(--mut); margin-top: 3px; white-space: normal; }
+    td.c-fps { min-width: 170px; max-width: 225px; }
+    .fps { font-weight: 700; color: var(--good); }
+    td.c-tm { min-width: 105px; white-space: nowrap; }
+    td.c-dsc { min-width: 270px; max-width: 440px; font-size: 0.85rem; }
+    .empty { display: none; text-align: center; padding: 36px 16px; color: var(--mut); }
+    .empty.on { display: block; }
+    @media (max-width: 920px) {
+      .wrap { padding: 12px 10px 36px; }
+      .tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+      .tbl-wrap { background: transparent; border: none; box-shadow: none; overflow: visible; }
+      table, thead, tbody, tr, td { display: block; width: 100%; }
+      thead { display: none; }
+      tbody { display: flex; flex-direction: column; gap: 12px; }
+      tbody tr {
+        background: var(--card); border: 1px solid var(--brd); border-radius: var(--rad);
+        padding: 12px; box-shadow: var(--sh); display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px;
+      }
+      tbody tr:hover { background: var(--card); }
+      td { padding: 0; border: none; min-width: 0 !important; max-width: none !important; white-space: normal !important; }
+      td::before {
+        content: attr(data-lbl); display: block; font-size: 0.7rem; text-transform: uppercase;
+        letter-spacing: 0.03em; color: var(--mut); margin-bottom: 3px; font-weight: 600;
+      }
+      td.c-tit { grid-column: 1 / -1; border-bottom: 1px solid var(--brd); padding-bottom: 8px; }
+      td.c-tit::before { display: none; }
+      .tit-links { font-size: 1.03rem; }
+      td.c-fps, td.c-dsc { grid-column: 1 / -1; }
+      td.c-dsc { padding-top: 8px; border-top: 1px solid var(--brd); font-size: 0.87rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Игры для Ryzen 5 5600G (встройка Vega 7, 1080p)</h1>
+      <p class="sub">От 30–60+ FPS на средних/высоких · Кликабельные ссылки на Steam (RU) / Википедию, SteamDB, Metacritic и OpenCritic</p>
+    </div>
+    <button type="button" class="theme-btn" id="thm">Светлая тема</button>
+  </header>
+
+  <section class="ctrl">
+    <div class="ctrl-row">
+      <div class="s-box">
+        <input type="search" id="q" class="s-in" placeholder="Поиск игры, жанра, года (например: стелс, RPG, Metro)...">
+        <button type="button" id="clr" class="s-clr" title="Очистить">✕</button>
+      </div>
+      <select id="srt" class="sel" aria-label="Сортировка">
+        <option value="def">Сортировка: по умолчанию</option>
+        <option value="sdb-d">SteamDB: сначала выше</option>
+        <option value="mc-d">Metacritic: сначала выше</option>
+        <option value="oc-d">OpenCritic: сначала выше</option>
+        <option value="yr-d">Год: сначала новые</option>
+        <option value="yr-a">Год: сначала старые</option>
+        <option value="tm-a">Время: сначала короткие</option>
+        <option value="tm-d">Время: сначала длинные</option>
+        <option value="tit-a">Название: А → Я</option>
+      </select>
+    </div>
+    <div class="tabs" id="tabs">
+      <button type="button" class="tab on" data-cat="0">Все игры (59)</button>
+      <button type="button" class="tab" data-cat="1">Экшены, RPG и открытый мир (23)</button>
+      <button type="button" class="tab" data-cat="2">Одиночные шутеры FPS (21)</button>
+      <button type="button" class="tab" data-cat="3">Сетевые и кооп (6)</button>
+      <button type="button" class="tab" data-cat="4">Выживание, хорроры, 2D (9)</button>
+    </div>
+  </section>
+
+  <div class="bar">
+    <span id="cnt">Показано: 59 из 59</span>
+    <span>Ориентир: Vega 7 + 32 ГБ ОЗУ (двухканал 3200+ МГц, 4 ГБ UMA в BIOS)</span>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="srt" data-k="tit">Игра <span class="arw">↕</span></th>
+          <th class="srt" data-k="yr">Год <span class="arw">↕</span></th>
+          <th class="srt" data-k="sdb">SteamDB <span class="arw">↕</span></th>
+          <th class="srt" data-k="mc">Metacritic (ПК) <span class="arw">↕</span></th>
+          <th class="srt" data-k="oc">OpenCritic <span class="arw">↕</span></th>
+          <th>1080p на Vega 7 (FPS и настройки)</th>
+          <th class="srt" data-k="tm">Время <span class="arw">↕</span></th>
+          <th>Краткое описание</th>
+        </tr>
+      </thead>
+      <tbody id="tb"></tbody>
+    </table>
+    <div id="emp" class="empty">По вашему запросу ничего не найдено. Попробуйте изменить фильтры.</div>
+  </div>
+</div>
+
+<script>
+const CATS = { 1: "Экшены / RPG", 2: "Одиночные FPS", 3: "Сетевые и кооп", 4: "Выживание / 2D" };
+const ST = id => `https://store.steampowered.com/app/${id}/?l=russian`;
+const SDB = id => `https://steamdb.info/app/${id}/`;
+const MC = slug => slug.includes("/") ? `https://www.metacritic.com/game/${slug}/` : `https://www.metacritic.com/game/pc/${slug}`;
+const OC = id => `https://opencritic.com/game/${id}/`;
+const RW = p => `https://ru.wikipedia.org/wiki/${p}`;
+
+// Поля: c(кат), t(названия/ссылки), tn(прим к назв), y(год текст), ys(год сорт),
+// sdb([[балл, appId], ...], прим), mc([[балл, slug], ...], прим), oc([[балл, ocId], ...], прим),
+// f(FPS текст), fn(настройки/прим), tm(время текст), tms(время сорт), d(описание)
+const G = [
+  // Категория 1
+  {c:1, t:[["Dishonored (1-я часть)",ST(205100)]], y:"2012", ys:2012, sdb:[[96.10,205100]], mc:[[91,"dishonored"]], oc:[], f:"60+ FPS", fn:"Высокие", tm:"12–20 ч", tn:"+ DLC ~7–10 ч", tms:12, d:"Стелс-экшен от 1-го лица в мрачном стимпанк-городе Дануолл о бывшем телохранителе императрицы со сверхспособностями. Каждую миссию можно пройти скрытно без единого убийства или в открытом бою — от вашей жестокости меняется финал."},
+  {c:1, t:[["Tomb Raider",ST(203160)]], y:"2013", ys:2013, sdb:[[94.94,203160]], mc:[[86,"tomb-raider"]], oc:[], f:"~50–65 FPS", fn:"Средне-высокие (TressFX выкл.)", tm:"11–16 ч", tms:11, d:"Кинематографичный перезапуск приключений юной Лары Крофт, потерпевшей крушение на загадочном японском острове. Сочетает выживание, стрельбу из лука, исследование гробниц и зрелищные постановочные сцены."},
+  {c:1, t:[["Fallout: New Vegas",ST(22380)]], y:"2010", ys:2010, sdb:[[94.90,22380]], mc:[[84,"fallout-new-vegas"]], oc:[], f:"60+ FPS", fn:"Высокие / Ультра", tm:"27–60 ч", tms:27, d:"Культовая постапокалиптическая RPG в пустыне Мохаве, где выживший курьер втягивается в войну за дамбу Гувера между НКР, Легионом Цезаря и мистером Хаусом. Славится огромной свободой отыгрыша, нелинейными квестами и едкой сатирой."},
+  {c:1, t:[["Dying Light (1-я часть)",ST(239140)]], y:"2015", ys:2015, sdb:[[94.27,239140]], mc:[[75,"dying-light/critic-reviews/?platform=pc"]], oc:[[74,123]], ocn:"50% рек. (DLC: 82/83%)", f:"~40+ FPS", fn:"Средне-низкие / Средние", tm:"18–35 ч", tn:"+ DLC ~12 ч", tms:18, d:"Паркур-экшен от 1-го лица в городе Харран, охваченном зомби-эпидемией. Днём вы бегаете по крышам и крафтите оружие, а с наступлением ночи спасаетесь от сверхбыстрых мутантов, реагирующих на свет и шум."},
+  {c:1, t:[["Grim Dawn",ST(219990)]], y:"2016", ys:2016, sdb:[[92.10,219990]], mc:[[83,"grim-dawn"]], oc:[], f:"~45–60 FPS", fn:"Средние", tm:"22–45 ч", tms:22, d:"Мрачная изометрическая Action-RPG в духе тёмного викторианского фэнтези и постапокалипсиса от авторов Titan Quest. Выделяется гибкой системой двух классов (комбинируются любые две из 6 веток) и сотнями модификаторов экипировки."},
+  {c:1, t:[["Mafia II (Classic)",ST(50130)]], tn:"DE 2020 — 73.29%", y:"2010", ys:2010, sdb:[[92.10,50130]], mc:[[77,"mafia-ii"]], oc:[], f:"~50–60+ FPS", fn:"Средне-высокие", tm:"12–16 ч", tms:12, d:"Криминальный боевик об итальянском эмигранте Вито Скалетте, пробивающемся вверх по лестнице мафии вымышленного мегаполиса 1940–1950-х годов. Вместо песочницы с кучей активностей здесь плотный линейный сюжет в духе классического гангстерского кино."},
+  {c:1, t:[["The Elder Scrolls V: Skyrim SE",ST(489830)]], tn:"ориг. 2011", y:"2016", ys:2016, sdb:[[91.33,489830]], mc:[[74,"the-elder-scrolls-v-skyrim-special-edition"]], mcn:"6 рецензий", oc:[[81,2851]], ocn:"83% рек.", f:"~45–60 FPS", fn:"Средние", tm:"26–80+ ч", tms:26, d:"Эпическая фэнтези-RPG в огромной северной провинции Скайрим, где ваш герой-Драконорождённый противостоит возвращению древних драконов. Славится абсолютной свободой: можно забыть про сюжет и жить в гильдиях, исследуя сотни подземелий."},
+  {c:1, t:[["Mad Max",ST(234140)]], y:"2015", ys:2015, sdb:[[91.00,234140]], mc:[[73,"mad-max"]], oc:[[69,1518]], ocn:"28% рек.", f:"~35–45+ FPS", fn:"Нормальные / Средние", tm:"20–40 ч", tms:20, d:"Постапокалиптический экшен в открытой Пустоши по мотивам кинофраншизы «Безумный Макс». Половину времени занимает сбор деталей и сражения на прокачиваемом боевом авто «Шедевр», вторую — жёсткие рукопашные схватки в лагерях рейдеров."},
+  {c:1, t:[["Torchlight II",ST(200710)]], tn:"геймпад: public_beta", y:"2012", ys:2012, sdb:[[90.50,200710]], mc:[[88,"torchlight-ii"]], oc:[[83,8220]], ocn:"93% рек.", f:"60–120+ FPS", fn:"Максимальные", tm:"20–32 ч", tms:20, d:"Яркая, стремительная изометрическая Action-RPG от соавторов оригинальных Diablo, в которой герои преследуют одержимого Алхимика. Предлагает 4 уникальных класса, верного питомца (который носит лут в город) и бодрую зачистку подземелий."},
+  {c:1, t:[["Metal Gear Solid V: The Phantom Pain",ST(287700)]], y:"2015", ys:2015, sdb:[[90.50,287700]], mc:[[91,"metal-gear-solid-v-the-phantom-pain"]], oc:[[92,1887]], ocn:"98% рек.", f:"~45–60 FPS", fn:"Средние", tm:"45–80 ч", tms:45, d:"Тактический стелс-экшен в открытом мире Афганистана и Африки 1984 года, завершающий сагу о Снейке. Даёт феноменальную свободу выполнения миссий — от скрытных ночных диверсий с эвакуацией врагов на свою базу до штурмов с авиаподдержкой."},
+  {c:1, t:[["Red Dead Redemption",ST(2668510)]], tn:"ПК-порт 2024 (ориг. 2010)", y:"2024", ys:2024, sdb:[[90.45,2668510]], mc:[], mcn:"— (ориг. 2010: 95)", oc:[[79,15374]], ocn:"75% рек.", f:"~35–45 FPS", fn:"Средние + FSR 3", tm:"18–26 ч", tms:18, d:"Классический вестерн от Rockstar о бывшем бандите Джоне Марстоне, вынужденном выслеживать бывших подельников на границе США и Мексики начала XX века. Сочетает перестрелки с замедлением времени, конные путешествия и сильную драму."},
+  {c:1, t:[["Deus Ex: Human Revolution (DC)",ST(238010)]], tn:"ориг. 2011", y:"2013", ys:2013, sdb:[[90.03,238010]], mc:[[91,"deus-ex-human-revolution-directors-cut"]], mcn:"ориг.: 90", oc:[], f:"60+ FPS", fn:"Высокие", tm:"23–32 ч", tms:23, d:"Киберпанк-иммерсив-сим 2027 года о главе службы безопасности Адаме Дженсене, получившем боевые импланты против своей воли. Любую задачу можно решить взломом, скрытным проходом через вентиляцию, словесным убеждением или боем."},
+  {c:1, t:[["Mass Effect: Legendary Edition",ST(1328670)]], tn:"3 игры в сборнике", y:"2021", ys:2021, sdb:[[89.94,1328670]], mc:[[86,"mass-effect-legendary-edition"]], oc:[[87,11290]], ocn:"96% рек.", f:"~35–55 FPS", fn:"Средние / Высокие", tm:"60–100 ч", tn:"вся трилогия", tms:60, d:"Переиздание культовой космической RPG-трилогии о капитане Шепарде, объединяющем галактику против древней угрозы Жнецов. Тактические бои с укрытиями здесь сочетаются с выбором, ролевыми диалогами и последствиями решений, переходящими через все 3 игры."},
+  {c:1, t:[["Alan Wake",ST(108710)]], tn:"на ПК — 2012", y:"2010", ys:2010, sdb:[[88.45,108710]], mc:[[83,"alan-wake"]], oc:[], f:"~45–60 FPS", fn:"Средние", tm:"11–14 ч", tms:11, d:"Атмосферный мистический триллер от Remedy о писателе, приехавшем отдохнуть в городок Брайт-Фоллс и столкнувшемся с ожившим кошмаром из собственной книги. В бою врагов сначала нужно «высветить» лучом фонарика, а затем добивать оружием."},
+  {c:1, t:[["AC II",ST(33230)],["Brotherhood",ST(48190)],["Revelations",ST(201870)]], y:"2009–2011", ys:2009, sdb:[[88.1,33230],[86.4,48190],[82.4,201870]], mc:[[86,"assassins-creed-ii"],[88,"assassins-creed-brotherhood"],[80,"assassins-creed-revelations"]], oc:[], f:"60 FPS", fn:"Высокие", tm:"20–28 / 16–25 / 13–21 ч", tms:16, d:"Историческая трилогия об итальянце Эцио Аудиторе, прошедшем путь от мстительного дворянина Флоренции до великого магистра ассасинов в Риме и Константинополе. Паркур по достопримечательностям Ренессанса, скрытные убийства и управление своим братством."},
+  {c:1, t:[["The Witcher 2: Assassins of Kings",ST(20920)]], y:"2011", ys:2011, sdb:[[88.12,20920]], mc:[[88,"the-witcher-2-assassins-of-kings"]], oc:[], f:"~40–60 FPS", fn:"Средние (Ubersampling выкл.)", tm:"24–35 ч", tn:"1 путь", tms:24, d:"Взрослая сюжетная RPG о ведьмаке Геральте, обвинённом в убийстве короля и втянутом в политику северных королевств. Главная особенность — радикальная развилка в середине игры, открывающая два совершенно разных вторых акта и города."},
+  {c:1, t:[["Grand Theft Auto V (Legacy)",ST(271590)]], tn:"на ПК — 2015", y:"2013", ys:2013, sdb:[[87.29,271590]], mc:[[96,"grand-theft-auto-v/critic-reviews/?platform=pc"]], oc:[[92,163]], ocn:"92% рек.", f:"~45–60 FPS", fn:"«Стандартные» (MSAA выкл.)", tm:"32–52 ч", tms:32, d:"Сатирический криминальный блокбастер в солнечном Сан-Андреасе с тремя главными героями — Майклом, Франклином и Тревором. Объединяет зрелищные ограбления банков, погони, перестрелки и огромный живой мир с десятками развлечений."},
+  {c:1, t:[["Assassin's Creed IV: Black Flag",ST(242050)]], y:"2013", ys:2013, sdb:[[87.04,242050]], mc:[[84,"assassins-creed-iv-black-flag/critic-reviews/?platform=pc"]], oc:[], f:"~35–45 FPS", fn:"Средние (PhysX выкл.)", tm:"24–41 ч", tms:24, d:"Пиратский экшен в открытом Карибском море XVIII века о дерзком капитане Эдварде Кенуэе. Вместо привычной суеты на крышах большая часть игры — это морские баталии под матросские песни на собственном бриге «Галка», абордажи и поиск сокровищ."},
+  {c:1, t:[["Max Payne 3",ST(204100)]], y:"2012", ys:2012, sdb:[[85.75,204100]], mc:[[87,"max-payne-3"]], oc:[], f:"~45–60+ FPS", fn:"Средне-высокие (FXAA)", tm:"10–14 ч", tms:10, d:"Мрачный линейный шутер от 3-го лица о спивающемся бывшем копе Максе Пэйне на службе телохранителем в Сан-Паулу. Построен вокруг прыжков в замедленном времени (Bullet Time), жёсткой физики тел и непрерывной перестрелки без лишней воды."},
+  {c:1, t:[["Fallout 3 (GOTY)",ST(22370)]], y:"2008", ys:2008, sdb:[[80.51,22370]], mc:[[91,"fallout-3"]], mcn:"ориг.", oc:[], f:"60+ FPS", fn:"Высокие / Ультра", tm:"22–45 ч", tms:22, d:"Знаковый переход серии Fallout в 3D: выходец из Убежища 101 отправляется в выжженные руины Вашингтона на поиски отца. В бою используется тактическая система V.A.T.S., ставящая время на паузу для прицельной стрельбы по частям тела врагов."},
+  {c:1, t:[["Watch_Dogs (1-я часть)",ST(243470)]], y:"2014", ys:2014, sdb:[[78.83,243470]], mc:[[77,"watch-dogs/critic-reviews/?platform=pc"]], oc:[], f:"~35–45 FPS", fn:"Средние", tm:"20–34 ч", tms:20, d:"Городской экшен о хакере Эйдене Пирсе в современном Чикаго, где всё подключено к единой сети. В погонях и перестрелках можно взламывать светофоры, поднимать болларды, гасить свет во всём районе и следить за врагами через камеры."},
+  {c:1, t:[["Dragon Age: Inquisition",ST(1222690)]], y:"2014", ys:2014, sdb:[[74.49,1222690]], mc:[[85,"dragon-age-inquisition"]], oc:[[88,156]], ocn:"92% рек.", f:"~60–70 FPS", fn:"Средние", tm:"47–90 ч", tms:47, d:"Масштабная партийная фэнтези-RPG от BioWare, где ваш герой возглавляет Инквизицию и закрывает небесные разрывы с демонами. Сочетает исследование крупных регионов, крепкие диалоги с отрядом напарников и бои с тактической паузой."},
+  {c:1, t:[["Diablo III",RW("Diablo_III")]], tn:"Википедия (нет в Steam)", y:"2012", ys:2012, sdb:[], sdbn:"Нет в Steam", mc:[[88,"diablo-iii"]], oc:[], f:"60+ FPS", fn:"Высокие", tm:"18–35 ч", tms:18, d:"Динамичный тёмный слешер-RPG от Blizzard о битве Нефалемов с Владыками Преисподней в мире Санктуария. Главный козырь — невероятно сочная отдача от ударов по толпам врагов, разрушаемые арены и понятный подбор экипировки."},
+
+  // Категория 2
+  {c:2, t:[["Portal 2",ST(620)]], y:"2011", ys:2011, sdb:[[97.75,620]], mc:[[95,"portal-2/critic-reviews/?platform=pc"]], oc:[], f:"100+ FPS", fn:"Максимальные", tm:"8.5–14 ч", tn:"+ кооп ~6 ч", tms:8.5, d:"Гениальная головоломка от 1-го лица в заброшенном научном комплексе, где вы прокладываете путь с помощью портальной пушки и физических гелей. Вдобавок к идеальным загадкам — лучший чёрный юмор в играх от роботов ГЛэДОС и Уитли."},
+  {c:2, t:[["Half-Life 2",ST(220)]], y:"2004", ys:2004, sdb:[[96.52,220]], mc:[[96,"half-life-2"]], oc:[], f:"60–120+ FPS", fn:"Максимальные", tm:"13–16 ч", tn:"с Ep. 1–2: ~22–25 ч", tms:13, d:"Эталонный сюжетный sci-fi шутер о физике Гордоне Фримене, возглавившем восстание против инопланетного Альянса. Знаменита бесшовным погружением без единой кат-сцены, легендарной Гравипушкой и постоянной сменой темпа и локаций."},
+  {c:2, t:[["Titanfall 2",ST(1237970)]], y:"2016", ys:2016, sdb:[[94.63,1237970]], mc:[[86,"titanfall-2"]], oc:[[87,2834]], ocn:"94% рек.", f:"~45–60+ FPS", fn:"Средние", tm:"6–8.5 ч", tms:6, d:"Одна из лучших сюжетных кампаний среди современных шутеров, рассказывающая о дружбе пилота Купера и разумного меха БТ-7274. Постоянно подкидывает свежие механики (от паркура по стенам до прыжков во времени) и масштабные схватки на Титанах."},
+  {c:2, t:[["DOOM",ST(379720)]], y:"2016", ys:2016, sdb:[[94.39,379720]], mc:[[85,"doom"]], oc:[[86,1572]], ocn:"92% рек.", f:"~35–45+ FPS", fn:"Средние (Vulkan)", tm:"11.5–16 ч", tms:11.5, d:"Бешеный перезапуск классики о Палаче Рока, разносящем марсианские орды демонов под жёсткий метал. Никаких укрытий и перезарядок: чтобы восполнять здоровье, нужно нестись вперёд и разрывать оглушённых врагов в ближнем бою."},
+  {c:2, t:[["Black Mesa",ST(362890)]], y:"2020", ys:2020, sdb:[[93.70,362890]], mc:[], mcn:"— (мод: 86)", oc:[], f:"~35–60+ FPS", fn:"Средние (MSAA выкл.)", tm:"15.5–19 ч", tms:15.5, d:"Полноценный фанатский ремейк самой первой Half-Life (1998) на современном движке, создававшийся почти 15 лет с одобрения Valve. Переносит историю катастрофы в «Чёрной Мезе» с новой графикой, физикой и целиком переделанным иномирным финалом Зен."},
+  {c:2, t:[["S.T.A.L.K.E.R.: ЗП",ST(41700)],["ТЧ",ST(4500)],["ЧН",ST(20510)]], y:"2007–2009", ys:2007, sdb:[[93.4,41700],[92.8,4500],[83.4,20510]], mc:[[80,"stalker-call-of-pripyat"],[82,"stalker-shadow-of-chernobyl"],[75,"stalker-clear-sky"]], oc:[], f:"60+ FPS", fn:"Средне-высокие", tm:"12.5–25 ч", tn:"за часть", tms:12.5, d:"Культовая трилогия шутеров с элементами выживания в Чернобыльской зоне отчуждения, полной мутантов, смертельных аномалий и артефактов. Покорила игроков густой постсоветской атмосферой, симуляцией жизни A-Life и суровыми перестрелками."},
+  {c:2, t:[["BioShock",ST(7670)],["BioShock 2",ST(8850)],["Infinite",ST(8870)]], y:"2007–2013", ys:2007, sdb:[[92.0,7670],[86.5,8850],[92.2,8870]], mc:[[96,"bioshock"],[88,"bioshock-2"],[94,"bioshock-infinite"]], oc:[[84,2975]], ocn:"98% (Collection)", f:"60+ FPS", fn:"Высокие / Максимальные", tm:"11–19 ч", tn:"за часть", tms:11, d:"Знаменитые сюжетные шутеры-антиутопии в гибнущем подводном городе Восторг и парящей в небе Колумбии. Стрельба здесь сочетается с магией-плазмидами (молнии, огонь, телекинез) и глубоким сюжетом с мощнейшими развязками."},
+  {c:2, t:[["CoD: MW",ST(7940)],["MW2",ST(10180)],["MW3",ST(115300)]], y:"2007–2011", ys:2007, sdb:[[91.7,7940],[91.8,10180],[87.4,115300]], mc:[[92,"call-of-duty-4-modern-warfare"],[86,"call-of-duty-modern-warfare-2"],[78,"call-of-duty-modern-warfare-3"]], oc:[], f:"60+ FPS", fn:"Высокие", tm:"6–10.5 ч", tn:"за часть", tms:6, d:"Золотая трилогия военных боевиков про капитана Прайса, Соупа и Гоуста, превратившая шутеры в высокобюджетный голливудский экшен. Запоминающиеся штурмы, стелс-миссия в Припяти и непрерывный накал зрелищных сцен."},
+  {c:2, t:[["F.E.A.R.",ST(21090)],["F.E.A.R. 2",ST(16450)]], y:"2005 / 2009", ys:2005, sdb:[[91.5,21090],[82.4,16450]], mc:[[88,"fear"],[79,"fear-2-project-origin"]], oc:[], f:"60+ FPS", fn:"Высокие", tm:"7–10 ч", tn:"за часть", tms:7, d:"Мистические шутеры о бойце секретного спецподразделения, воюющем с армией клонов на фоне жутких видений девочки Альмы. Первая часть до сих пор эталон по части умного ИИ врагов, разрушаемости офисов и зрелищного слоу-мо в перестрелках."},
+  {c:2, t:[["Metro 2033 Redux",ST(286690)],["Last Light Redux",ST(287390)]], y:"2014", ys:2014, sdb:[[91.1,286690],[89.9,287390]], mc:[[90,"metro-2033-redux/critic-reviews/?platform=pc"],[76,"metro-last-light-redux"]], oc:[], f:"~45–60+ FPS", fn:"Средние (SSAA выкл.)", tm:"9–14 ч", tn:"за часть", tms:9, d:"Атмосферные постапокалиптические шутеры по книгам о сталкере Артёме в тоннелях московского метро после ядерной войны. Остросюжетный линейный боевик с нехваткой фильтров для противогаза, стелсом и вылазками на обледенелую поверхность."},
+  {c:2, t:[["Halo: The Master Chief Collection",ST(976730)]], tn:"6 игр", y:"2019–2020", ys:2019, sdb:[[90.97,976730]], mc:[], mcn:"— (Xbox: 85)", oc:[[87,838]], ocn:"88% рек.", f:"~50–60+ FPS", fn:"Станд. / Улучш.", tm:"55–70 ч", tn:"все 6 игр", tms:55, d:"Шесть классических научно-фантастических шутеров подряд о суперсолдате Мастере Чифе и войне человечества против инопланетного Ковенанта. Просторные полуоткрытые арены, техника, умные противники и эпическая космоопера."},
+  {c:2, t:[["Trepang2",ST(1164940)]], y:"2023", ys:2023, sdb:[[90.49,1164940]], mc:[], mcn:"— (XSX: 69)", oc:[[77,15097]], ocn:"66% рек.", f:"40+ FPS", fn:"Средние", tm:"5.5–9 ч", tms:5.5, d:"Современный ураганный инди-наследник первой F.E.A.R. о сбежавшем суперсолдате без памяти. Бои построены вокруг невидимости, замедления времени, стрельбы с двух рук и тотального разгрома помещений под тяжёлый экшен."},
+  {c:2, t:[["Wolfenstein: TNO",ST(201810)],["TOB",ST(350080)]], y:"2014 / 2015", ys:2014, sdb:[[90.23,201810]], sdbn:"TNO", mc:[[81,"wolfenstein-the-new-order"],[76,"wolfenstein-the-old-blood"]], oc:[[82,255],[78,26]], ocn:"81% / 60% рек.", f:"~35–45 FPS", fn:"Средние", tm:"11.5–16 / 6–8 ч", tms:6, d:"Альтернативная история 1960-х, где нацистская Германия победила во Второй мировой за счёт роботов, а Би-Джей Бласковиц поднимает сопротивление. Удачно соединяет брутальную стрельбу с двух рук с неожиданно сильной драмой и постановкой."},
+  {c:2, t:[["Singularity",ST(42670)]], y:"2010", ys:2010, sdb:[[89.90,42670]], mc:[[76,"singularity"]], oc:[], f:"60+ FPS", fn:"Высокие", tm:"7–9 ч", tms:7, d:"Крепкий фантастический шутер о секретном советском острове Каторга-12, где эксперименты со временем привели к катастрофе. С помощью наручного устройства МВП вы можете состаривать врагов в прах, чинить обрушенные мосты и ловить летящие ракеты."},
+  {c:2, t:[["Terminator: Resistance",ST(954740)]], y:"2019", ys:2019, sdb:[[89.40,954740]], mc:[[47,"terminator-resistance/critic-reviews/?platform=pc"]], oc:[[58,8595]], ocn:"29% рек.", f:"~30–40 FPS", fn:"Средние + FSR", tm:"9.5–14 ч", tms:9.5, d:"Недооценённый критиками, но обожаемый фанатами сюжетный шутер в атмосфере «войны будущего» из первых двух фильмов Кэмерона. Вначале заставляет прятаться от смертоносных Т-800, а ближе к финалу превращается в масштабный штурм баз «Скайнет»."},
+  {c:2, t:[["CoD: Black Ops",ST(42700)],["Black Ops II",ST(202970)]], y:"2010 / 2012", ys:2010, sdb:[[89.3,42700],[84.8,202970]], mc:[[81,"call-of-duty-black-ops"],[74,"call-of-duty-black-ops-ii"]], oc:[], f:"60+ FPS", fn:"Высокие", tm:"7–13 / 7–10.5 ч", tms:7, d:"Шпионский триллер эпохи холодной войны о тайных операциях ЦРУ и промывке мозгов (1-я часть), а во 2-й — футуристическая кампания 2025 года с нелинейными выборами, влияющими на финал истории."},
+  {c:2, t:[["Prey",ST(480490)]], y:"2017", ys:2017, sdb:[[89.31,480490]], mc:[[82,"prey"]], oc:[[81,3589]], ocn:"76% рек.", f:"~35–45 FPS", fn:"Средне-низкие", tm:"16.5–28 ч", tms:16.5, d:"Глубокий научно-фантастический иммерсив-сим на захваченной мимикрирующими пришельцами станции «Талос-1». Станция работает как единый взаимосвязанный мир, где можно превращаться в кофейную кружку, строить мосты из пены и искать десятки обходных путей."},
+  {c:2, t:[["Borderlands 2",ST(49520)]], y:"2012", ys:2012, sdb:[[87.76,49520]], mc:[[89,"borderlands-2"]], oc:[], f:"60+ FPS", fn:"Средне-высокие", tm:"30–55 ч", tn:"1 персонаж", tms:30, d:"Безбашенный лутер-шутер в комиксной рисовке на планете Пандора, где четвёрка Искателей Хранилища противостоит гениальному злодею Красавчику Джеку. Славится чёрным юмором, миллионами вариантов оружия и отличным кооперативом."},
+  {c:2, t:[["Bulletstorm",ST(99810)]], tn:"Full Clip: 2017", y:"2011", ys:2011, sdb:[[87.00,501590]], sdbn:"Full Clip", mc:[[82,"bulletstorm"]], mcn:"ориг.", oc:[], f:"60+ FPS", fn:"Высокие", tm:"7.5–9.5 ч", tms:7.5, d:"Яркий аркадный шутер от авторов Painkiller о космических наёмниках на разрушенной планете-курорте. Игра награждает очками за изобретательные убийства с помощью энергохлыста, пинков на шипы, кактусы и взрывающиеся бочки."},
+  {c:2, t:[["Far Cry 3",ST(220240)],["Far Cry 4",ST(298110)]], y:"2012 / 2014", ys:2012, sdb:[[86.5,220240],[83.6,298110]], mc:[[88,"far-cry-3"],[80,"far-cry-4/critic-reviews/?platform=pc"]], oc:[], f:"FC3: ~45–60 · FC4: ~35–45+ FPS", fn:"Средние / Средне-выс.", tm:"16–25 / 18–30 ч", tms:16, d:"Открытые шутеры с захватом аванпостов, охотой на зверей и полётами на вингсьюте: на тропическом острове против Вааса (3-я часть) и в гималайском Кирате (4-я). Максимальная свобода зачистки баз: от лука по стелсу до атаки верхом на слоне."},
+  {c:2, t:[["Crysis 2 (оригинал)",ST(99830)]], y:"2011", ys:2011, sdb:[[83.34,99830]], mc:[[86,"crysis-2/critic-reviews/?platform=pc"]], oc:[], f:"~35–50 FPS", fn:"Средние", tm:"9–12 ч", tms:9, d:"Зрелищный фантастический шутер в полуразрушенном инопланетянами Нью-Йорке, где боец в высокотехнологичном Нанокостюме на ходу переключает броню, невидимость и суперсилу для штурма вражеских позиций."},
+
+  // Категория 3
+  {c:3, t:[["Left 4 Dead 2",ST(550)]], y:"2009", ys:2009, sdb:[[96.79,550]], mc:[[89,"left-4-dead-2"]], oc:[], f:"100+ FPS", fn:"Максимальные", tm:"~10–12 ч", tn:"кампании", tms:10, d:"Культовый кооперативный зомби-шутер на 4 человек от Valve, где выжившие прорываются через орды заражённых. Умный «ИИ-Режиссёр» динамически меняет спавн врагов и боссов, делая каждое прохождение непредсказуемым."},
+  {c:3, t:[["Warframe",ST(230410)]], y:"2013", ys:2013, sdb:[[86.83,230410]], mc:[[69,"warframe/critic-reviews/?platform=pc"]], mcn:"бета 2013", oc:[[73,319]], ocn:"56% рек.", f:"~50–70+ FPS", fn:"Средние", tm:"Бесконечная", tn:"сюжетки ~40–60 ч", tms:999, d:"Бесплатный кооперативный экшен от 3-го лица о космических ниндзя в биомеханических костюмах. Ураганная акробатика, десятки уникальных фреймов, масштабные сюжетные квесты и честная модель без pay-to-win."},
+  {c:3, t:[["Counter-Strike 2",ST(730)]], y:"2023", ys:2023, sdb:[[85.46,730]], mc:[[82,"counter-strike-2/critic-reviews/?platform=pc"]], oc:[], f:"~55–85 FPS", fn:"Средне-низкие + FSR", tm:"Бесконечная", tms:999, d:"Главный мировой тактический шутер «5 на 5» с экономикой раундов, контролем отдачи и закладкой бомбы, перенесённый на движок Source 2 с объёмным дымом, реагирующим на пули и взрывы."},
+  {c:3, t:[["Overwatch 2",ST(2357570)]], y:"2022", ys:2022, sdb:[[32.91,2357570]], sdbn:"бомбинг", mc:[[81,"overwatch-2"]], oc:[[77,13288]], ocn:"65% рек.", f:"~55–80+ FPS", fn:"Средне-низкие (85%)", tm:"Бесконечная", tms:999, d:"Динамичный командный геройский шутер от Blizzard с ярким стилем и уникальными ролями персонажей (танки, бойцы, поддержка), где исход матча решают командные комбинации способностей."},
+  {c:3, t:[["Valorant",RW("Valorant")]], tn:"Википедия (нет в Steam)", y:"2020", ys:2020, sdb:[], sdbn:"Нет в Steam", mc:[[80,"valorant/critic-reviews/?platform=pc"]], oc:[], f:"100–130+ FPS", fn:"Средние / Высокие", tm:"Бесконечная", tms:999, d:"Соревновательный тактический шутер от Riot Games, соединивший точную стрельбу в духе Counter-Strike с уникальными тактическими умениями агентов (стены, дымы, разведдроны)."},
+  {c:3, t:[["Fortnite",RW("Fortnite")]], tn:"Википедия (нет в Steam)", y:"2017", ys:2017, sdb:[], sdbn:"Нет в Steam", mc:[[85,"fortnite/critic-reviews/?platform=pc"]], mcn:"StW, 5 рец.", oc:[], f:"~45–75+ FPS", fn:"Средне-низкие (Perf: 80–100+)", tm:"Бесконечная", tms:999, d:"Самая популярная в мире королевская битва на 100 игроков на постоянно меняющемся острове, включая отдельный режим «Нулевая высота» без строительства, с регулярными кроссоверами и быстрым темпом боёв."},
+
+  // Категория 4
+  {c:4, t:[["Subnautica",ST(264710)]], y:"2018", ys:2018, sdb:[[96.12,264710]], mc:[[87,"subnautica/critic-reviews/?platform=pc"]], oc:[[84,5437]], ocn:"91% рек.", f:"~35–45+ FPS", fn:"Средние", tm:"30–44 ч", tms:30, d:"Атмосферное подводное выживание на чужой океанической планете 4546B после крушения космического корабля. Вместо стрельбы вы исследуете живописные и пугающие глубины с гигантскими левиафанами, строите подводные базы и собираете субмарину."},
+  {c:4, t:[["Hollow Knight",ST(367520)]], y:"2017", ys:2017, sdb:[[96.05,367520]], mc:[[87,"hollow-knight"]], oc:[[89,4002]], ocn:"97% рек.", f:"60–120+ FPS", fn:"Высокие / Максимальные", tm:"27–45 ч", tms:27, d:"Шедевральная 2D-метроидвания с ручной рисовкой о молчаливом рыцаре в забытом подземном королевстве жуков Халлоунест. Огромный запутанный мир без ведения за руку, отточенные бои со сложными боссами и меланхоличная музыка."},
+  {c:4, t:[["Outlast",ST(238320)]], y:"2013", ys:2013, sdb:[[95.14,238320]], mc:[[80,"outlast"]], oc:[], f:"50–60+ FPS", fn:"Средне-высокие / Высокие", tm:"5–7.5 ч", tms:5, d:"Напряжённый хоррор от 1-го лица в мрачной психиатрической лечебнице Маунт-Мэссив, где у безоружного журналиста есть лишь видеокамера с ночным видением, а от изуродованных пациентов приходится убегать и прятаться в шкафах."},
+  {c:4, t:[["SOMA",ST(282140)]], y:"2015", ys:2015, sdb:[[94.11,282140]], mc:[[84,"soma"]], oc:[[83,1709]], ocn:"80% рек.", f:"45–60+ FPS", fn:"Средне-высокие", tm:"9–11 ч", tms:9, d:"Философский sci-fi хоррор от авторов Amnesia на глубоководной станции после конца света. Пугает не столько скримерами, сколько тревожной историей о природе разума, сознания и цены выживания человечества."},
+  {c:4, t:[["Resident Evil 7 Biohazard",ST(418370)]], y:"2017", ys:2017, sdb:[[93.99,418370]], mc:[[83,"resident-evil-7-biohazard"]], oc:[[86,2886]], ocn:"91% рек.", f:"45–60+ FPS", fn:"Средне-высокие", tm:"9–12 ч", tms:9, d:"Возрождение серии как жёсткого хоррора от 1-го лица в гниющем особняке безумной семьи Бейкеров на болотах Луизианы. Итан Уинтерс ищет пропавшую жену, экономя каждый патрон и отбиваясь от практически неубиваемых хозяев дома."},
+  {c:4, t:[["Dead Space 2",ST(47780)],["Dead Space (2008)",ST(17470)]], y:"2011 / 2008", ys:2008, sdb:[[92.0,47780],[90.0,17470]], mc:[[87,"dead-space-2"],[86,"dead-space"]], oc:[], f:"60+ FPS", fn:"Высокие", tm:"9–11.5 / 11–13 ч", tms:9, d:"Культовые космические сурвайвал-хорроры об инженере Айзеке Кларке на мёртвом корабле «Ишимура» и станции «Титан». Знамениты тем, что некроморфов бесполезно бить в голову — их нужно ювелирно «расчленять» резаками, отрезая конечности."},
+  {c:4, t:[["Hollow Knight: Silksong",ST(1030300)]], y:"2025", ys:2025, sdb:[[89.04,1030300]], mc:[[90,"hollow-knight-silksong/critic-reviews/?platform=pc"]], oc:[[91,7425]], ocn:"96% рек.", f:"60–120+ FPS", fn:"Высокие / Максимальные", tm:"28–45 ч", tms:28, d:"Продолжение Hollow Knight, где главной героиней стала быстрая принцесса Хорнет, попавшая в новое королевство Фарлум. Боевая система, акробатика и вертикальность мира стали заметно динамичнее и сложнее по сравнению с первой частью."},
+  {c:4, t:[["Minecraft",RW("Minecraft")]], tn:"Википедия (нет в Steam)", y:"2011", ys:2011, sdb:[], sdbn:"Нет в Steam", mc:[[93,"minecraft"]], oc:[], f:"60–120+ FPS", fn:"12–16 чанков (Sodium)", tm:"Бесконечная", tn:"дракон ~20–30 ч", tms:999, d:"Знаменитая бесконечная кубическая песочница, где можно добывать ресурсы, строить грандиозные города, автоматизировать фермы из редстоуна или выживать ночью против монстров вплоть до победы над Драконом Края."},
+  {c:4, t:[["Genshin Impact",RW("Genshin_Impact")]], tn:"Википедия (нет в Steam)", y:"2020", ys:2020, sdb:[], sdbn:"Нет в Steam", mc:[[84,"genshin-impact"]], oc:[[81,10217]], ocn:"87% рек.", f:"~40–55 FPS", fn:"Средние (тени ниже → 50–60)", tm:"Бесконечная", tn:"сюжет ~80–120+ ч", tms:999, d:"Крупнейшая бесплатная аниме-RPG в открытом мире Тейват с боевой системой, построенной на смене 4 героев и реакциях стихий. Огромный сюжет и исследование всех королевств полностью проходятся без доната."}
+];
+
+const cls = v => v >= 90 ? "p-g" : v >= 80 ? "p-m" : v >= 70 ? "p-w" : "p-b";
+const maxV = a => a.length ? a[0][0] : -1;
+
+let state = { cat: 0, q: "", sort: "def" };
+const tb = document.getElementById("tb");
+const cnt = document.getElementById("cnt");
+const emp = document.getElementById("emp");
+const srtSel = document.getElementById("srt");
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+}
+
+function renderLinks(arr, fn, sfx, naTxt) {
+  if (!arr.length) return `<span class="na">${esc(naTxt || "—")}</span>`;
+  return `<div class="pills">` + arr.map(([v, id]) =>
+    `<a class="pill ${cls(v)}" href="${esc(fn(id))}" target="_blank" rel="noopener noreferrer">${v}${sfx}</a>`
+  ).join("") + `</div>`;
+}
+
+function render() {
+  const q = state.q.trim().toLowerCase();
+  let list = G.map((g, i) => ({ ...g, idx: i })).filter(g => {
+    if (state.cat !== 0 && g.c !== state.cat) return false;
+    if (!q) return true;
+    const names = g.t.map(x => x[0]).join(" ");
+    return (names + " " + g.y + " " + g.d + " " + (g.tn || "") + " " + g.fn).toLowerCase().includes(q);
+  });
+
+  const [k, dir] = state.sort.split("-");
+  if (state.sort !== "def") {
+    const m = dir === "a" ? 1 : -1;
+    list.sort((a, b) => {
+      if (k === "tit") return a.t[0][0].localeCompare(b.t[0][0], "ru") * m;
+      const getN = x => k === "yr" ? x.ys : k === "sdb" ? maxV(x.sdb) : k === "mc" ? maxV(x.mc) : k === "oc" ? maxV(x.oc) : x.tms;
+      const va = getN(a), vb = getN(b);
+      if (va === -1 && vb === -1) return a.idx - b.idx;
+      if (va === -1) return 1;
+      if (vb === -1) return -1;
+      return (va - vb) * m;
+    });
+  }
+
+  tb.innerHTML = list.map(g => {
+    const titles = g.t.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)}</a>`).join(" / ");
+    return `<tr>
+      <td class="c-tit" data-lbl="Игра"><span class="tit-links">${titles}</span><span class="badge">${CATS[g.c]}</span>${g.tn ? `<span class="note">${esc(g.tn)}</span>` : ""}</td>
+      <td class="c-yr" data-lbl="Год">${esc(g.y)}</td>
+      <td class="c-sc" data-lbl="SteamDB">${renderLinks(g.sdb, SDB, "%", g.sdbn || "—")}${g.sdbn && g.sdb.length ? `<span class="note">${esc(g.sdbn)}</span>` : ""}</td>
+      <td class="c-sc" data-lbl="Metacritic (ПК)">${renderLinks(g.mc, MC, "", g.mcn || "—")}${g.mcn && g.mc.length ? `<span class="note">${esc(g.mcn)}</span>` : ""}</td>
+      <td class="c-sc" data-lbl="OpenCritic">${renderLinks(g.oc, OC, "", "—")}${g.ocn ? `<span class="note">${esc(g.ocn)}</span>` : ""}</td>
+      <td class="c-fps" data-lbl="1080p на Vega 7"><span class="fps">${esc(g.f)}</span> · ${esc(g.fn)}</td>
+      <td class="c-tm" data-lbl="Время">${esc(g.tm)}${g.tn && !g.t[0][0].includes("Mafia") ? "" : ""}${g.c!==0 && g.tn && ["+ DLC","вся трилогия","1 путь","+ кооп","с Ep.","за часть","все 6","1 персонаж","кампании","сюжет","дракон"].some(w=>g.tn.includes(w)) ? "" : ""}</td>
+      <td class="c-dsc" data-lbl="Описание">${esc(g.d)}</td>
+    </tr>`;
+  }).join("");
+
+  cnt.textContent = `Показано: ${list.length} из ${G.length}`;
+  emp.classList.toggle("on", list.length === 0);
+
+  document.querySelectorAll("th.srt").forEach(th => {
+    th.classList.remove("s-asc", "s-desc");
+    const arw = th.querySelector(".arw");
+    if (th.dataset.k === k && state.sort !== "def") {
+      th.classList.add(dir === "a" ? "s-asc" : "s-desc");
+      arw.textContent = dir === "a" ? "↑" : "↓";
+    } else {
+      arw.textContent = "↕";
+    }
+  });
+}
+
+// Мелкая поправка: время с пометками выводим из tmn (если нужно, отделим, чтобы не путать с tn)
+document.getElementById("tabs").addEventListener("click", e => {
+  const b = e.target.closest(".tab");
+  if (!b) return;
+  document.querySelectorAll(".tab").forEach(x => x.classList.remove("on"));
+  b.classList.add("on");
+  state.cat = Number(b.dataset.cat);
+  render();
+});
+
+const qIn = document.getElementById("q");
+const clrBtn = document.getElementById("clr");
+qIn.addEventListener("input", () => {
+  state.q = qIn.value;
+  clrBtn.classList.toggle("on", state.q.length > 0);
+  render();
+});
+clrBtn.addEventListener("click", () => {
+  qIn.value = "";
+  state.q = "";
+  clrBtn.classList.remove("on");
+  render();
+});
+
+srtSel.addEventListener("change", () => { state.sort = srtSel.value; render(); });
+
+document.querySelectorAll("th.srt").forEach(th => {
+  th.addEventListener("click", () => {
+    const key = th.dataset.k;
+    const defDir = (key === "tit" || key === "tm") ? "a" : "d";
+    const [curK, curD] = state.sort.split("-");
+    if (curK === key) {
+      state.sort = curD === defDir ? `${key}-${defDir === "a" ? "d" : "a"}` : "def";
+    } else {
+      state.sort = `${key}-${defDir}`;
+    }
+    srtSel.value = [...srtSel.options].some(o => o.value === state.sort) ? state.sort : "def";
+    render();
+  });
+});
+
+const thmBtn = document.getElementById("thm");
+function setTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  thmBtn.textContent = t === "light" ? "Тёмная тема" : "Светлая тема";
+  try { localStorage.setItem("g_thm", t); } catch (_) {}
+}
+try { if (localStorage.getItem("g_thm") === "light") setTheme("light"); } catch (_) {}
+thmBtn.addEventListener("click", () => {
+  setTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light");
+});
+
+render();
+</script>
+</body>
+</html>
